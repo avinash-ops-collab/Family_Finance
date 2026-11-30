@@ -1,0 +1,467 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile isolated per authenticated user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 200 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "activeFamilyId": { "type": "string", "maxLength": 128 },
+        "theme": { "type": "string", "enum": ["light", "dark"] },
+        "dailyLimitNotify": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "activeFamilyId", "theme", "dailyLimitNotify", "createdAt", "updatedAt"]
+    },
+    "FamilyInvite": {
+      "title": "FamilyInvite",
+      "description": "Invite code allowing a verified user to join a family with an assigned role.",
+      "type": "object",
+      "properties": {
+        "inviteCode": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "familyId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "familyName": { "type": "string", "maxLength": 100 },
+        "invitedEmail": { "type": "string", "maxLength": 200 },
+        "role": { "type": "string", "enum": ["adult", "viewer"] },
+        "status": { "type": "string", "enum": ["pending", "accepted", "revoked"] },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "acceptedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["inviteCode", "familyId", "familyName", "invitedEmail", "role", "status", "createdBy", "acceptedBy", "createdAt", "updatedAt"]
+    },
+    "Family": {
+      "title": "Family",
+      "description": "Root household container enforcing multi-tenant financial isolation.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 100 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "currency": { "type": "string", "enum": ["INR"] },
+        "timezone": { "type": "string", "maxLength": 64 },
+        "dailyLimitPaise": { "type": "integer" },
+        "monthlyBudgetPaise": { "type": "integer" },
+        "memberUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "ownerId", "currency", "timezone", "dailyLimitPaise", "monthlyBudgetPaise", "memberUids", "createdAt", "updatedAt"]
+    },
+    "FamilyMember": {
+      "title": "FamilyMember",
+      "description": "Household member profile and RBAC role assignment.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "familyId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 100 },
+        "relation": { "type": "string", "maxLength": 60 },
+        "role": { "type": "string", "enum": ["owner", "adult", "viewer"] },
+        "avatarColor": { "type": "string", "maxLength": 32 },
+        "monthlyAllowancePaise": { "type": "integer" },
+        "status": { "type": "string", "enum": ["active", "removed"] },
+        "inviteCode": { "type": "string", "maxLength": 64 },
+        "memberUids": { "type": "array" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "familyId", "uid", "name", "relation", "role", "avatarColor", "monthlyAllowancePaise", "status", "inviteCode", "memberUids", "createdBy", "createdAt", "updatedAt"]
+    },
+    "FamilyAccount": {
+      "title": "FamilyAccount",
+      "description": "Cash wallet or bank account owned by the family for balance tracking.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "familyId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 80 },
+        "type": { "type": "string", "enum": ["cash", "bank", "upi", "savings", "other"] },
+        "openingBalancePaise": { "type": "integer" },
+        "memberUids": { "type": "array" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "familyId", "name", "type", "openingBalancePaise", "memberUids", "createdBy", "createdAt", "updatedAt"]
+    },
+    "IncomeTransaction": {
+      "title": "IncomeTransaction",
+      "description": "Actual household income transaction in paise.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "familyId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 140 },
+        "amountPaise": { "type": "integer" },
+        "category": { "type": "string", "maxLength": 60 },
+        "date": { "type": "string", "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "monthKey": { "type": "string", "maxLength": 7, "pattern": "^\\d{4}-\\d{2}$" },
+        "receivedById": { "type": "string", "maxLength": 128 },
+        "receivedByName": { "type": "string", "maxLength": 100 },
+        "paymentMethod": { "type": "string", "enum": ["Cash", "UPI", "Bank Transfer", "Cheque", "Other"] },
+        "accountId": { "type": "string", "maxLength": 128 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "memberUids": { "type": "array" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "familyId", "title", "amountPaise", "category", "date", "monthKey", "receivedById", "receivedByName", "paymentMethod", "accountId", "notes", "memberUids", "createdBy", "createdAt", "updatedAt"]
+    },
+    "ExpenseTransaction": {
+      "title": "ExpenseTransaction",
+      "description": "Actual household expense transaction in paise.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "familyId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 140 },
+        "amountPaise": { "type": "integer" },
+        "category": { "type": "string", "maxLength": 60 },
+        "subcategory": { "type": "string", "maxLength": 60 },
+        "date": { "type": "string", "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "monthKey": { "type": "string", "maxLength": 7, "pattern": "^\\d{4}-\\d{2}$" },
+        "paidById": { "type": "string", "maxLength": 128 },
+        "paidByName": { "type": "string", "maxLength": 100 },
+        "paymentMethod": { "type": "string", "enum": ["Cash", "UPI", "Debit Card", "Credit Card", "Bank Transfer", "Net Banking", "Other"] },
+        "accountId": { "type": "string", "maxLength": 128 },
+        "merchant": { "type": "string", "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 300 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "receiptName": { "type": "string", "maxLength": 160 },
+        "sourceType": { "type": "string", "enum": ["direct", "planned_purchase", "bill"] },
+        "sourceId": { "type": "string", "maxLength": 128 },
+        "memberUids": { "type": "array" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "familyId", "name", "amountPaise", "category", "subcategory", "date", "monthKey", "paidById", "paidByName", "paymentMethod", "accountId", "merchant", "description", "notes", "receiptName", "sourceType", "sourceId", "memberUids", "createdBy", "createdAt", "updatedAt"]
+    },
+    "InternalTransfer": {
+      "title": "InternalTransfer",
+      "description": "Transfer between family-owned accounts without counting as income or expense.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "familyId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fromAccountId": { "type": "string", "maxLength": 128 },
+        "toAccountId": { "type": "string", "maxLength": 128 },
+        "amountPaise": { "type": "integer" },
+        "date": { "type": "string", "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "notes": { "type": "string", "maxLength": 300 },
+        "memberUids": { "type": "array" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "familyId", "fromAccountId", "toAccountId", "amountPaise", "date", "notes", "memberUids", "createdBy", "createdAt", "updatedAt"]
+    },
+    "ExpenseCategory": {
+      "title": "ExpenseCategory",
+      "description": "Custom expense category and subcategories defined by the family.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "familyId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 60 },
+        "subcategories": { "type": "array" },
+        "color": { "type": "string", "maxLength": 32 },
+        "memberUids": { "type": "array" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "familyId", "name", "subcategories", "color", "memberUids", "createdBy", "createdAt", "updatedAt"]
+    },
+    "MonthlyBudget": {
+      "title": "MonthlyBudget",
+      "description": "Monthly total, daily limit, category-wise and member-wise budgets.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "familyId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "monthKey": { "type": "string", "maxLength": 7, "pattern": "^\\d{4}-\\d{2}$" },
+        "totalBudgetPaise": { "type": "integer" },
+        "dailyLimitPaise": { "type": "integer" },
+        "categoryLimits": { "type": "object" },
+        "memberLimits": { "type": "object" },
+        "memberUids": { "type": "array" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "familyId", "monthKey", "totalBudgetPaise", "dailyLimitPaise", "categoryLimits", "memberLimits", "memberUids", "createdBy", "createdAt", "updatedAt"]
+    },
+    "SavingsGoal": {
+      "title": "SavingsGoal",
+      "description": "Family savings target such as Emergency Fund, Education, or House.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "familyId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 120 },
+        "category": { "type": "string", "maxLength": 60 },
+        "targetAmountPaise": { "type": "integer" },
+        "currentAmountPaise": { "type": "integer" },
+        "startDate": { "type": "string", "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "targetDate": { "type": "string", "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["active", "completed", "archived"] },
+        "memberUids": { "type": "array" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "familyId", "name", "category", "targetAmountPaise", "currentAmountPaise", "startDate", "targetDate", "notes", "status", "memberUids", "createdBy", "createdAt", "updatedAt"]
+    },
+    "SavingsContribution": {
+      "title": "SavingsContribution",
+      "description": "Contribution record linked to a savings goal.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "familyId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "goalId": { "type": "string", "maxLength": 128 },
+        "amountPaise": { "type": "integer" },
+        "date": { "type": "string", "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "isInternalTransfer": { "type": "boolean" },
+        "fromAccountId": { "type": "string", "maxLength": 128 },
+        "notes": { "type": "string", "maxLength": 300 },
+        "memberUids": { "type": "array" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "familyId", "goalId", "amountPaise", "date", "isInternalTransfer", "fromAccountId", "notes", "memberUids", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Bill": {
+      "title": "Bill",
+      "description": "Household bill or recurring payment schedule.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "familyId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 140 },
+        "amountPaise": { "type": "integer" },
+        "category": { "type": "string", "maxLength": 60 },
+        "dueDate": { "type": "string", "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "frequency": { "type": "string", "enum": ["One-time", "Weekly", "Monthly", "Quarterly", "Half-yearly", "Yearly"] },
+        "reminderDate": { "type": "string", "maxLength": 10 },
+        "reminderTime": { "type": "string", "maxLength": 5 },
+        "paidById": { "type": "string", "maxLength": 128 },
+        "paidByName": { "type": "string", "maxLength": 100 },
+        "status": { "type": "string", "enum": ["unpaid", "paid"] },
+        "paidDate": { "type": "string", "maxLength": 10 },
+        "linkedExpenseId": { "type": "string", "maxLength": 128 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "memberUids": { "type": "array" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "familyId", "name", "amountPaise", "category", "dueDate", "frequency", "reminderDate", "reminderTime", "paidById", "paidByName", "status", "paidDate", "linkedExpenseId", "notes", "memberUids", "createdBy", "createdAt", "updatedAt"]
+    },
+    "PlannedPurchase": {
+      "title": "PlannedPurchase",
+      "description": "Future planned purchase that does not impact actual balance until marked purchased.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "familyId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 140 },
+        "category": { "type": "string", "maxLength": 60 },
+        "estimatedPaise": { "type": "integer" },
+        "actualPaise": { "type": "integer" },
+        "plannedDate": { "type": "string", "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "priority": { "type": "string", "enum": ["Low", "Medium", "High", "Urgent"] },
+        "memberId": { "type": "string", "maxLength": 128 },
+        "memberName": { "type": "string", "maxLength": 100 },
+        "status": { "type": "string", "enum": ["planned", "purchased", "cancelled"] },
+        "linkedExpenseId": { "type": "string", "maxLength": 128 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "memberUids": { "type": "array" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "familyId", "name", "category", "estimatedPaise", "actualPaise", "plannedDate", "priority", "memberId", "memberName", "status", "linkedExpenseId", "notes", "memberUids", "createdBy", "createdAt", "updatedAt"]
+    },
+    "FamilyNeed": {
+      "title": "FamilyNeed",
+      "description": "Household shopping item, repair, or upcoming need.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "familyId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 400 },
+        "category": { "type": "string", "maxLength": 60 },
+        "estimatedPaise": { "type": "integer" },
+        "priority": { "type": "string", "enum": ["Low", "Medium", "High", "Urgent"] },
+        "addedById": { "type": "string", "maxLength": 128 },
+        "addedByName": { "type": "string", "maxLength": 100 },
+        "plannedDate": { "type": "string", "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "reminderDate": { "type": "string", "maxLength": 10 },
+        "reminderTime": { "type": "string", "maxLength": 5 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["Pending", "Purchased", "Completed", "Cancelled"] },
+        "memberUids": { "type": "array" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "familyId", "name", "description", "category", "estimatedPaise", "priority", "addedById", "addedByName", "plannedDate", "reminderDate", "reminderTime", "notes", "status", "memberUids", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Reminder": {
+      "title": "Reminder",
+      "description": "Family reminder with repeat schedule and notification timing.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "familyId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 400 },
+        "category": { "type": "string", "maxLength": 60 },
+        "date": { "type": "string", "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "time": { "type": "string", "maxLength": 5 },
+        "assignedToId": { "type": "string", "maxLength": 128 },
+        "assignedToName": { "type": "string", "maxLength": 100 },
+        "priority": { "type": "string", "enum": ["Low", "Medium", "High", "Urgent"] },
+        "repeatFrequency": { "type": "string", "enum": ["Does not repeat", "Daily", "Weekly", "Monthly", "Yearly", "Custom"] },
+        "notifyOffset": { "type": "string", "enum": ["At time", "15m before", "1h before", "1d before", "3d before", "Custom"] },
+        "relatedNeedId": { "type": "string", "maxLength": 128 },
+        "relatedBillId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["pending", "completed", "snoozed"] },
+        "memberUids": { "type": "array" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "familyId", "title", "description", "category", "date", "time", "assignedToId", "assignedToName", "priority", "repeatFrequency", "notifyOffset", "relatedNeedId", "relatedBillId", "status", "memberUids", "createdBy", "createdAt", "updatedAt"]
+    },
+    "FamilyNotification": {
+      "title": "FamilyNotification",
+      "description": "In-app notification and reminder delivery log.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "familyId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 140 },
+        "body": { "type": "string", "maxLength": 400 },
+        "type": { "type": "string", "enum": ["reminder", "bill", "budget", "month_end", "system"] },
+        "isRead": { "type": "boolean" },
+        "triggerDate": { "type": "string", "maxLength": 10 },
+        "memberUids": { "type": "array" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "familyId", "title", "body", "type", "isRead", "triggerDate", "memberUids", "createdBy", "createdAt", "updatedAt"]
+    },
+    "MonthlyReport": {
+      "title": "MonthlyReport",
+      "description": "Closed or cached monthly financial summary snapshot.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "familyId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "monthKey": { "type": "string", "maxLength": 7, "pattern": "^\\d{4}-\\d{2}$" },
+        "totalIncomePaise": { "type": "integer" },
+        "totalExpensePaise": { "type": "integer" },
+        "netSavingsPaise": { "type": "integer" },
+        "budgetPaise": { "type": "integer" },
+        "topCategory": { "type": "string", "maxLength": 60 },
+        "transactionCount": { "type": "integer" },
+        "isClosed": { "type": "boolean" },
+        "memberUids": { "type": "array" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "familyId", "monthKey", "totalIncomePaise", "totalExpensePaise", "netSavingsPaise", "budgetPaise", "topCategory", "transactionCount", "isClosed", "memberUids", "createdBy", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profiles."
+    },
+    "/invites/{inviteCode}": {
+      "schema": { "$ref": "#/entities/FamilyInvite" },
+      "description": "Family join invitations."
+    },
+    "/families/{familyId}": {
+      "schema": { "$ref": "#/entities/Family" },
+      "description": "Family household workspace documents."
+    },
+    "/families/{familyId}/members/{memberId}": {
+      "schema": { "$ref": "#/entities/FamilyMember" },
+      "description": "Family member records and roles."
+    },
+    "/families/{familyId}/accounts/{accountId}": {
+      "schema": { "$ref": "#/entities/FamilyAccount" },
+      "description": "Family cash and bank accounts."
+    },
+    "/families/{familyId}/incomes/{incomeId}": {
+      "schema": { "$ref": "#/entities/IncomeTransaction" },
+      "description": "Family income transactions."
+    },
+    "/families/{familyId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/ExpenseTransaction" },
+      "description": "Family expense transactions."
+    },
+    "/families/{familyId}/transfers/{transferId}": {
+      "schema": { "$ref": "#/entities/InternalTransfer" },
+      "description": "Internal account transfers."
+    },
+    "/families/{familyId}/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/ExpenseCategory" },
+      "description": "Custom expense categories."
+    },
+    "/families/{familyId}/budgets/{budgetId}": {
+      "schema": { "$ref": "#/entities/MonthlyBudget" },
+      "description": "Monthly budgets per family."
+    },
+    "/families/{familyId}/savingsGoals/{goalId}": {
+      "schema": { "$ref": "#/entities/SavingsGoal" },
+      "description": "Family savings goals."
+    },
+    "/families/{familyId}/savingsContributions/{contributionId}": {
+      "schema": { "$ref": "#/entities/SavingsContribution" },
+      "description": "Savings goal contributions."
+    },
+    "/families/{familyId}/bills/{billId}": {
+      "schema": { "$ref": "#/entities/Bill" },
+      "description": "Family bills and recurring payments."
+    },
+    "/families/{familyId}/plannedPurchases/{purchaseId}": {
+      "schema": { "$ref": "#/entities/PlannedPurchase" },
+      "description": "Planned future purchases."
+    },
+    "/families/{familyId}/familyNeeds/{needId}": {
+      "schema": { "$ref": "#/entities/FamilyNeed" },
+      "description": "Family needs and shopping list."
+    },
+    "/families/{familyId}/reminders/{reminderId}": {
+      "schema": { "$ref": "#/entities/Reminder" },
+      "description": "Family reminders."
+    },
+    "/families/{familyId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/FamilyNotification" },
+      "description": "In-app notification logs."
+    },
+    "/families/{familyId}/monthlyReports/{reportId}": {
+      "schema": { "$ref": "#/entities/MonthlyReport" },
+      "description": "Monthly closing reports."
+    }
+  }
+}

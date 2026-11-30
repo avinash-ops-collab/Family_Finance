@@ -1,0 +1,1359 @@
+# MASTER DEVELOPMENT PROMPT
+# FAMILY FINANCE – SMART HOUSEHOLD EXPENSE, SAVINGS & REMINDER MANAGEMENT SYSTEM
+
+## 1. PROJECT OVERVIEW
+
+Build a complete, production-ready Family Finance Management System that works as:
+
+1. Responsive Web Application.
+2. Android Mobile Application.
+3. Installable Progressive Web App (PWA), if supported.
+
+The application will help a small family manage all household financial activities from one place.
+
+The main purpose is to:
+
+- Record daily income.
+- Record daily household expenses.
+- Track monthly expenditure.
+- Calculate monthly savings automatically.
+- Manage family budgets.
+- Plan future purchases.
+- Maintain a family shopping and needs list.
+- Add reminders for payments, purchases and important tasks.
+- Manage bills and recurring payments.
+- View all financial activities through an interactive calendar.
+- Generate automatic monthly and yearly financial reports.
+- Understand where money is being spent and how much can be saved.
+
+**IMPORTANT CURRENCY REQUIREMENT**
+
+The entire application must use Indian Rupees (INR ₹).
+
+Examples:
+- ₹100
+- ₹1,500
+- ₹12,500
+- ₹1,25,000
+
+Use Indian number formatting everywhere.
+
+Never use USD, dollars or other currencies as the default.
+
+Application name: Family Finance.
+
+Tagline: Manage Expenses. Plan Needs. Grow Savings.
+
+---
+
+# 2. TECHNOLOGY AND ARCHITECTURE
+
+Build using:
+
+- Frontend: React with TypeScript.
+- Styling: Tailwind CSS or an appropriate modern styling framework.
+- Database: Firebase Firestore.
+- Authentication: Firebase Authentication.
+- Backend: Firebase Cloud Functions or suitable secure backend services.
+- Charts: Recharts or equivalent.
+- Notifications: Firebase Cloud Messaging for supported push notifications.
+- Mobile packaging: Capacitor for Android APK generation, where appropriate.
+- PWA: Web app manifest and service worker.
+
+Use a single backend and database for both web and Android.
+
+All financial records must synchronize between devices.
+
+Use a modular, scalable architecture with reusable components.
+
+Do not create a static design or frontend-only demo.
+
+Build a genuinely functional application with persistent database storage.
+
+If Firebase configuration is required, provide clear instructions to configure Firebase project credentials, authentication, database and notification services.
+
+Never expose secret API keys or administrative credentials in frontend code.
+
+---
+
+# 3. AUTHENTICATION AND FAMILY MANAGEMENT
+
+Create a secure login and registration system.
+
+Features:
+
+- Email and password registration.
+- Login and logout.
+- Google sign-in if supported.
+- Forgot password.
+- Password reset.
+- User profile.
+- Profile picture.
+- Family account creation.
+- Family invitation.
+- Add family members.
+- Remove family members.
+- Assign roles.
+
+Family roles:
+
+1. Family Owner / Admin.
+2. Adult Member.
+3. Child / Viewer.
+
+Permissions:
+
+Admin:
+- Full access.
+- Add and remove family members.
+- View all financial information.
+- Manage budgets.
+- Manage categories.
+- Manage settings.
+
+Adult Member:
+- Add income and expenses.
+- View family dashboard.
+- Add family needs.
+- Create reminders.
+- Manage assigned tasks.
+
+Child / Viewer:
+- View permitted information.
+- View assigned reminders and family tasks.
+
+Every family must have isolated financial records.
+
+One family must never be able to access another family's data.
+
+---
+
+# 4. MAIN DASHBOARD
+
+Create a professional financial dashboard.
+
+The dashboard must display information for the currently selected month.
+
+Dashboard cards:
+
+1. Total Monthly Income.
+2. Total Monthly Expenses.
+3. Net Monthly Savings.
+4. Available Balance.
+5. Monthly Budget.
+6. Budget Remaining.
+7. Upcoming Reminders.
+8. Pending Family Needs.
+9. Planned Purchase Amount.
+10. Upcoming Bills.
+
+### Financial calculations
+
+Total Income = Sum of all income transactions in the selected month.
+
+Total Expenses = Sum of all actual expense transactions in the selected month.
+
+Net Savings = Total Income - Total Expenses.
+
+Savings Percentage = (Net Savings / Total Income) × 100, provided income is greater than zero.
+
+Budget Remaining = Monthly Budget - Total Expenses.
+
+Budget Utilization = (Total Expenses / Monthly Budget) × 100, provided budget is greater than zero.
+
+Do not count planned purchases as actual expenses.
+
+Do not count transfers between family-owned accounts as income or expenses.
+
+### Dashboard charts
+
+Create:
+
+- Income versus Expenses chart.
+- Category-wise expense pie chart.
+- Daily spending line chart.
+- Monthly savings trend.
+- Budget utilization progress chart.
+- Previous-month comparison.
+
+### Dashboard sections
+
+Recent Transactions:
+Show the latest 10 transactions.
+
+Coming Up:
+Display upcoming reminders, bills, planned purchases and family tasks.
+
+Financial Insights:
+Display meaningful information based on actual financial records.
+
+Example:
+
+- You spent 15% more on groceries this month.
+- Your highest expense category is Education.
+- Your savings are ₹12,500 this month.
+- Your electricity spending decreased by ₹400.
+- You have 3 upcoming bills.
+- Your family budget is 80% utilized.
+
+Allow users to change the dashboard month and year.
+
+Default to the current month.
+
+---
+
+# 5. INCOME MANAGEMENT
+
+Create a dedicated Add Income section.
+
+Income form:
+
+- Income Title.
+- Amount (₹).
+- Category.
+- Date.
+- Received By.
+- Payment Method.
+- Notes.
+
+Income categories:
+
+- Salary.
+- Business Income.
+- Freelance Income.
+- Rental Income.
+- Bonus.
+- Interest.
+- Investment Returns.
+- Gift Received.
+- Other.
+
+Payment methods:
+
+- Cash.
+- UPI.
+- Bank Transfer.
+- Cheque.
+- Other.
+
+Features:
+
+- Add income.
+- Edit income.
+- Delete income.
+- Search income.
+- Filter by date.
+- Filter by category.
+- Filter by family member.
+- View income history.
+
+Every saved transaction must update the dashboard automatically.
+
+---
+
+# 6. EXPENSE MANAGEMENT
+
+Create an easy and quick expense entry system.
+
+Expense form fields:
+
+- Expense Name.
+- Amount (₹).
+- Category.
+- Subcategory.
+- Date.
+- Paid By.
+- Payment Method.
+- Shop / Merchant Name.
+- Description.
+- Notes.
+- Optional receipt image.
+
+Default expense categories:
+
+1. Groceries.
+2. Vegetables and Fruits.
+3. Milk and Dairy.
+4. Household Items.
+5. Electricity.
+6. Water.
+7. Gas.
+8. Mobile and Internet.
+9. Rent.
+10. School Fees.
+11. Education.
+12. Medical and Healthcare.
+13. Medicines.
+14. Transportation.
+15. Petrol and Diesel.
+16. Vehicle Maintenance.
+17. Clothing.
+18. Shopping.
+19. Eating Out.
+20. Entertainment.
+21. Travel.
+22. EMI and Loans.
+23. Insurance.
+24. Personal Expenses.
+25. Gifts.
+26. Religious Expenses.
+27. Home Maintenance.
+28. Miscellaneous.
+
+Allow custom categories and subcategories.
+
+### Quick Expense Entry
+
+Create a quick-add interface.
+
+Suggested amount buttons:
+
+₹50 | ₹100 | ₹200 | ₹500 | ₹1,000 | Custom Amount.
+
+Features:
+
+- Numeric keypad.
+- Quick category selection.
+- Current date automatically selected.
+- Default family member.
+- Default payment method.
+- One-tap save after entering required details.
+
+Allow editing and deleting transactions.
+
+Display an appropriate confirmation before deletion.
+
+---
+
+# 7. FAMILY FINANCE CALENDAR
+
+This is one of the most important modules.
+
+Create a fully interactive financial calendar.
+
+The calendar should help users understand what happened financially on each day and what the family needs to do in the future.
+
+### Calendar views
+
+- Monthly View.
+- Weekly View.
+- Daily View.
+- Today button.
+- Previous month.
+- Next month.
+- Month and year selector.
+
+### Calendar indicators
+
+Use color-coded indicators:
+
+- Green: Income received.
+- Red: Expense recorded.
+- Orange: Bill due.
+- Blue: Reminder.
+- Purple: Planned purchase.
+- Grey: Completed task.
+
+Show daily expense totals below calendar dates wherever screen size allows.
+
+### Date interaction
+
+When the user clicks any date, open a date detail panel.
+
+Display:
+
+- Total income on selected date.
+- Total expenses on selected date.
+- Available transaction details.
+- Bills due.
+- Reminders.
+- Planned purchases.
+- Completed family tasks.
+
+Provide four action buttons:
+
+1. Add Expense.
+2. Add Income.
+3. Add Reminder.
+4. Add Family Need.
+
+When adding an expense from the calendar, automatically select the clicked date.
+
+After saving, refresh the calendar and dashboard.
+
+### Calendar expense summary
+
+Display a daily spending summary.
+
+Example:
+
+29 November 2026
+
+Total Income: ₹2,000
+
+Total Expenses: ₹750
+
+Transactions:
+- Groceries: ₹400.
+- Milk: ₹50.
+- Petrol: ₹300.
+
+Daily Balance: ₹1,250.
+
+All figures must come from actual records.
+
+---
+
+# 8. FAMILY NEEDS MANAGEMENT
+
+Create a dedicated section named:
+
+FAMILY NEEDS
+
+This section is for recording anything the family needs to purchase, arrange, repair or complete in the future.
+
+Examples:
+
+- Buy groceries.
+- Buy vegetables.
+- Buy milk.
+- Purchase medicines.
+- Buy school books.
+- Buy school shoes.
+- Buy clothes.
+- Purchase household items.
+- Refill gas cylinder.
+- Repair washing machine.
+- Service water purifier.
+- Vehicle servicing.
+- Pay school fees.
+- Pay electricity bill.
+- Buy birthday gifts.
+- Repair something at home.
+- Other family requirements.
+
+### Add Family Need form
+
+Fields:
+
+- Item / Need Name.
+- Description.
+- Category.
+- Estimated Amount (₹).
+- Priority.
+- Added By.
+- Planned Date.
+- Reminder Date.
+- Reminder Time.
+- Notes.
+- Status.
+
+Priority levels:
+
+- Low.
+- Medium.
+- High.
+- Urgent.
+
+Status:
+
+- Pending.
+- Purchased.
+- Completed.
+- Cancelled.
+
+### Family Needs Dashboard
+
+Display:
+
+- Total Pending Needs.
+- Urgent Needs.
+- Estimated Total Cost.
+- Completed Needs.
+- Overdue Needs.
+
+Allow filtering by:
+
+- Priority.
+- Category.
+- Family Member.
+- Planned Date.
+- Status.
+
+Allow editing, deleting and completing needs.
+
+---
+
+# 9. PLANNED PURCHASES
+
+Create a separate Planned Purchases module.
+
+This will help the family plan future expenses without affecting the current financial balance.
+
+Example:
+
+Buy school shoes – Estimated ₹1,500.
+
+Buy groceries – Estimated ₹3,000.
+
+Repair washing machine – Estimated ₹2,500.
+
+Buy medicines – Estimated ₹500.
+
+### Planned purchase form
+
+- Purchase Name.
+- Category.
+- Estimated Cost (₹).
+- Planned Purchase Date.
+- Priority.
+- Family Member.
+- Notes.
+
+### Mark as Purchased
+
+When the user clicks Mark as Purchased:
+
+1. Ask for actual amount paid.
+2. Ask for purchase date.
+3. Ask for payment method.
+4. Allow category editing.
+5. Confirm the purchase.
+6. Create one actual expense transaction.
+7. Change planned purchase status to Purchased.
+8. Update monthly expenses.
+9. Update category budget.
+10. Update the financial calendar.
+11. Update the monthly report.
+
+Prevent duplicate transactions if the user clicks the button multiple times.
+
+IMPORTANT:
+
+Estimated purchase amounts must never be included in actual expenses.
+
+Only confirmed purchases should affect financial calculations.
+
+---
+
+# 10. REMINDER MANAGEMENT SYSTEM
+
+Create a powerful family reminder system.
+
+Users must be able to add reminders for anything.
+
+Reminder types:
+
+- Shopping.
+- Bill Payment.
+- School Fees.
+- Medical.
+- Medicines.
+- Family Events.
+- Birthdays.
+- Household Tasks.
+- Repairs.
+- Vehicle Service.
+- Insurance.
+- EMI.
+- Important Documents.
+- Other.
+
+### Add Reminder Form
+
+Fields:
+
+- Reminder Title.
+- Description.
+- Reminder Category.
+- Date.
+- Time.
+- Assigned Family Member.
+- Priority.
+- Repeat Frequency.
+- Notification Settings.
+- Related Family Need (optional).
+- Related Bill (optional).
+
+### Reminder options
+
+- At reminder time.
+- 15 minutes before.
+- 1 hour before.
+- 1 day before.
+- 3 days before.
+- Custom date and time.
+
+Repeat options:
+
+- Does not repeat.
+- Daily.
+- Weekly.
+- Monthly.
+- Yearly.
+- Custom recurrence.
+
+### Reminder dashboard
+
+Display:
+
+- Today's Reminders.
+- Tomorrow's Reminders.
+- Upcoming Reminders.
+- Overdue Reminders.
+- Completed Reminders.
+
+Allow users to:
+
+- Mark completed.
+- Snooze.
+- Reschedule.
+- Edit.
+- Delete.
+
+### Notification functionality
+
+Implement:
+
+- In-app notifications.
+- Web push notifications where supported.
+- Android push notifications where supported.
+- Local notifications where supported.
+- Reminder notification history.
+
+Ask for notification permissions.
+
+Implement proper background scheduling through an appropriate backend or Android notification mechanism.
+
+Do not rely only on JavaScript timers because reminders must work even when the application is closed, where supported.
+
+Explain any platform-specific setup needed.
+
+---
+
+# 11. BILLS AND RECURRING PAYMENTS
+
+Create a Bill Management module.
+
+Bill categories:
+
+- Electricity.
+- Water.
+- Gas.
+- Mobile.
+- Internet.
+- Rent.
+- School Fees.
+- EMI.
+- Insurance.
+- Credit Card.
+- Subscription.
+- Other.
+
+Bill fields:
+
+- Bill Name.
+- Amount.
+- Category.
+- Due Date.
+- Payment Frequency.
+- Reminder Date.
+- Reminder Time.
+- Paid By.
+- Status.
+- Notes.
+
+Payment frequency:
+
+- One-time.
+- Weekly.
+- Monthly.
+- Quarterly.
+- Half-yearly.
+- Yearly.
+
+Features:
+
+- Add bills.
+- Edit bills.
+- Mark as paid.
+- View unpaid bills.
+- View overdue bills.
+- Set reminders.
+- Manage recurring bills.
+
+When a bill is marked as paid, offer to create an expense transaction.
+
+If accepted, create exactly one expense.
+
+Prevent double counting.
+
+Automatically generate the next recurring bill according to its recurrence schedule.
+
+---
+
+# 12. DAILY EXPENSE MONITORING
+
+Create a dedicated daily expense page.
+
+Display:
+
+- Today's total spending.
+- Yesterday's spending.
+- Daily spending limit.
+- Remaining daily budget.
+- Today's income.
+- Today's transactions.
+
+Create optional daily spending notifications.
+
+Allow users to set their own daily spending limit.
+
+Show warnings when the limit is reached or exceeded.
+
+---
+
+# 13. MONTHLY BUDGET MANAGEMENT
+
+Create a monthly budget management module.
+
+Features:
+
+- Set total monthly family budget.
+- Set category-wise budget.
+- Set family-member-wise budget.
+- Set daily spending limit.
+- Edit budgets.
+- Copy previous month's budget.
+
+Display:
+
+- Budget Amount.
+- Actual Spending.
+- Remaining Budget.
+- Utilization Percentage.
+
+Color indicators:
+
+Green: Within budget.
+
+Orange: Near budget limit.
+
+Red: Budget exceeded.
+
+Calculate everything automatically.
+
+---
+
+# 14. MONTHLY FINANCIAL REPORT
+
+At the end of every month, automatically prepare a detailed financial summary.
+
+Report should contain:
+
+- Total Income.
+- Total Expenses.
+- Net Savings.
+- Savings Percentage.
+- Monthly Budget.
+- Budget Remaining.
+- Category-wise Expenses.
+- Family Member-wise Expenses.
+- Payment Method-wise Expenses.
+- Daily Spending.
+- Total Transactions.
+- Average Daily Expense.
+- Highest Expense.
+- Highest Spending Day.
+- Highest Expense Category.
+- Previous Month Comparison.
+- Savings Comparison.
+
+### Example report
+
+FAMILY FINANCIAL REPORT – NOVEMBER 2026
+
+Total Income: ₹80,000.
+
+Total Expenses: ₹52,500.
+
+Net Savings: ₹27,500.
+
+Savings Rate: 34.37%.
+
+Monthly Budget: ₹60,000.
+
+Budget Remaining: ₹7,500.
+
+Top Spending Category: Groceries.
+
+Total Transactions: 95.
+
+Previous Month Expenses: ₹48,000.
+
+Expense Increase: ₹4,500.
+
+Savings Status: Good.
+
+This is an illustrative example only. Generate reports from actual user data.
+
+### Month-End Closing
+
+At month end:
+
+- Automatically calculate the financial summary.
+- Prepare a monthly report.
+- Compare with the previous month.
+- Highlight areas of high expenditure.
+- Identify possible savings opportunities.
+- Show incomplete family needs.
+- Show unpaid bills.
+- Show upcoming reminders for next month.
+
+Display a Month-End Summary notification.
+
+Allow users to download the report in PDF and Excel/CSV.
+
+Previous monthly reports must remain accessible.
+
+---
+
+# 15. MONTHLY COMPARISON
+
+Create a comparison page.
+
+Allow:
+
+- Current month versus previous month.
+- Any two selected months.
+- Current year versus previous year.
+- Category-wise comparison.
+- Income comparison.
+- Savings comparison.
+
+Example:
+
+Groceries:
+
+October: ₹8,000.
+
+November: ₹10,000.
+
+Increase: 25%.
+
+Electricity:
+
+October: ₹2,000.
+
+November: ₹1,700.
+
+Decrease: 15%.
+
+Show clear charts and percentage differences.
+
+---
+
+# 16. SAVINGS GOALS
+
+Create a savings goal module.
+
+Examples:
+
+- Emergency Fund.
+- House.
+- Car.
+- Children's Education.
+- Holiday.
+- General Savings.
+
+Fields:
+
+- Goal Name.
+- Target Amount.
+- Current Amount.
+- Start Date.
+- Target Date.
+- Notes.
+
+Features:
+
+- Add contributions.
+- Track progress.
+- Show remaining amount.
+- Show progress percentage.
+- Estimate completion date when sufficient history is available.
+
+IMPORTANT:
+
+Savings goal contributions that represent transfers between the family's own accounts must not be counted as new income or expenses.
+
+---
+
+# 17. TRANSACTION HISTORY
+
+Create a complete transaction history page.
+
+Features:
+
+- View all transactions.
+- Search transactions.
+- Filter by date.
+- Filter by month.
+- Filter by year.
+- Filter by category.
+- Filter by family member.
+- Filter by payment method.
+- Filter by income or expense.
+- Sort by amount.
+- Sort by date.
+
+Allow editing and deleting.
+
+Desktop: professional table layout.
+
+Mobile: clean transaction cards.
+
+---
+
+# 18. FAMILY FINANCIAL INSIGHTS
+
+Create an intelligent financial insights module.
+
+Use actual transaction data.
+
+Generate useful observations such as:
+
+- Highest spending category.
+- Lowest spending category.
+- Monthly spending increase.
+- Monthly savings improvement.
+- Unusual spending days.
+- Category budget overruns.
+- Average daily spending.
+- Suggested expense reductions.
+
+If Gemini integration is available, use it to generate AI-based financial summaries.
+
+Use securely configured backend calls.
+
+Do not send sensitive personal financial information to an external AI service without appropriate user consent.
+
+Never invent statistics or claim guaranteed savings.
+
+---
+
+# 19. CALENDAR-BASED MONTHLY PLANNING
+
+Integrate the calendar with the entire application.
+
+Users should be able to plan their family month in advance.
+
+Display:
+
+- Expected income dates.
+- Expense dates.
+- Shopping dates.
+- Planned purchases.
+- School fee dates.
+- Electricity payment dates.
+- EMI dates.
+- Insurance dates.
+- Birthdays.
+- Family events.
+- Medical appointments.
+- Household tasks.
+
+Add a monthly planning summary:
+
+- Total planned purchases.
+- Total estimated cost.
+- Actual purchased amount.
+- Pending purchase amount.
+- Upcoming bills.
+- Upcoming reminders.
+
+Clicking an event should open its details.
+
+Users should be able to edit or complete events from the calendar.
+
+---
+
+# 20. ANNUAL FINANCIAL REPORT
+
+Create a yearly financial dashboard.
+
+Display:
+
+- Annual Income.
+- Annual Expenses.
+- Annual Savings.
+- Monthly Income Chart.
+- Monthly Expense Chart.
+- Monthly Savings Chart.
+- Best Saving Month.
+- Highest Expense Month.
+- Category-wise Annual Spending.
+- Monthly Average Income.
+- Monthly Average Expenses.
+- Monthly Average Savings.
+
+Allow year selection.
+
+---
+
+# 21. EXPORT AND DATA BACKUP
+
+Allow exporting:
+
+- Monthly PDF Report.
+- Annual PDF Report.
+- Expense CSV.
+- Income CSV.
+- Complete Transaction CSV.
+- Category-wise Reports.
+- Family Needs Report.
+- Reminder Report.
+
+Create backup and restore functionality.
+
+Allow downloading backup files and restoring them securely.
+
+---
+
+# 22. APPLICATION NAVIGATION
+
+Create an easy navigation structure.
+
+### Desktop sidebar
+
+1. Dashboard.
+2. Calendar.
+3. Add Expense.
+4. Add Income.
+5. Transactions.
+6. Family Needs.
+7. Planned Purchases.
+8. Reminders.
+9. Bills.
+10. Budget.
+11. Savings Goals.
+12. Reports.
+13. Family Members.
+14. Settings.
+
+### Android bottom navigation
+
+Use five primary navigation items:
+
+1. Home.
+2. Calendar.
+3. Add (+).
+4. Needs.
+5. Reports.
+
+The Add (+) button should open a quick-action menu:
+
+- Add Expense.
+- Add Income.
+- Add Reminder.
+- Add Family Need.
+- Add Planned Purchase.
+
+Provide access to the remaining modules through the menu.
+
+---
+
+# 23. USER INTERFACE AND DESIGN
+
+Create a modern premium financial application.
+
+Design requirements:
+
+- Mobile-first responsive design.
+- Professional dashboard.
+- Clean typography.
+- Rounded cards.
+- Soft shadows.
+- Smooth transitions.
+- Attractive charts.
+- Easy-to-read numbers.
+- Minimal clutter.
+- Large touch-friendly controls.
+- Light mode.
+- Dark mode.
+- Consistent icons.
+- Clear form validation.
+
+Suggested colors:
+
+- Navy Blue for primary navigation.
+- Teal for secondary actions.
+- Green for savings.
+- Red for expenses and overspending.
+- Orange for pending reminders.
+- Purple for planned purchases.
+- Light grey background.
+
+Make the application look like a professionally designed finance product.
+
+---
+
+# 24. DATABASE DESIGN
+
+Use Firebase Firestore or another suitable persistent database.
+
+Create properly structured collections:
+
+1. Users.
+2. Families.
+3. FamilyMembers.
+4. IncomeTransactions.
+5. ExpenseTransactions.
+6. ExpenseCategories.
+7. Budgets.
+8. SavingsGoals.
+9. SavingsContributions.
+10. Bills.
+11. PlannedPurchases.
+12. FamilyNeeds.
+13. Reminders.
+14. CalendarEvents.
+15. Notifications.
+16. PaymentMethods.
+17. UserSettings.
+18. MonthlyReports.
+
+Every record must include:
+
+- Unique ID.
+- Family ID.
+- Created By.
+- Created At.
+- Updated At.
+- Relevant date.
+- Relevant status.
+
+Use server-side validation and secure database access rules.
+
+Never rely on frontend-only security.
+
+Prevent cross-family data access.
+
+---
+
+# 25. IMPORTANT FINANCIAL LOGIC
+
+Implement the following accounting rules carefully.
+
+1. Income must only be counted once.
+2. Actual expenses must only be counted once.
+3. Planned purchases are not actual expenses.
+4. Estimated purchase amounts must not reduce the balance.
+5. Reminders must not create expenses.
+6. Savings goal transfers must not be counted as expenses if they are internal transfers.
+7. Bill payment should create an expense only when confirmed.
+8. Recurring bills must not create duplicate payments.
+9. Editing a transaction must update all reports.
+10. Deleting a transaction must recalculate dashboard totals.
+11. Monthly reports must use the correct calendar month.
+12. Yearly reports must use the correct calendar year.
+13. All date and time calculations must respect the configured local timezone.
+14. All calculations must be based on actual database records.
+
+Use decimal-safe financial calculations. Store money as integer paise where practical, with ₹1 = 100 paise, and format it as INR for display.
+
+For cash and bank balance tracking, support separate accounts and internal transfers without double-counting income or expenses.
+
+---
+
+# 26. ANDROID APP REQUIREMENTS
+
+Make the application Android-friendly.
+
+Features:
+
+- Responsive mobile UI.
+- Installable PWA.
+- Touch-friendly controls.
+- Native-style navigation.
+- Notification permission handling.
+- Push notifications where supported.
+- Local notifications where supported.
+- Offline transaction drafts or queued entries where feasible.
+- Automatic synchronization when internet returns.
+- Android back-button handling when packaged.
+- Camera or gallery receipt upload if supported.
+
+Prepare the project for Capacitor Android packaging.
+
+Provide instructions for:
+
+- Installing dependencies.
+- Configuring Android.
+- Generating APK.
+- Testing APK.
+- Building release APK.
+- Signing the application.
+
+Do not claim that an APK has been generated unless the build actually succeeds.
+
+The web app and Android app must use the same backend.
+
+---
+
+# 27. SECURITY AND RELIABILITY
+
+Implement:
+
+- Secure authentication.
+- Family-level database isolation.
+- Input validation.
+- Error handling.
+- Loading indicators.
+- Empty states.
+- Duplicate transaction prevention.
+- Delete confirmation.
+- Database backup.
+- Secure file uploads.
+- Protected backend functions.
+- Permission checks.
+- Session handling.
+
+Never show another family's information.
+
+Do not expose private financial information publicly.
+
+---
+
+# 28. DEVELOPMENT AND IMPLEMENTATION INSTRUCTIONS
+
+IMPORTANT: BUILD A WORKING APPLICATION, NOT JUST A UI DESIGN.
+
+Follow these development stages:
+
+PHASE 1:
+- Project setup.
+- Authentication.
+- Family profiles.
+- Firebase configuration.
+- Database structure.
+
+PHASE 2:
+- Dashboard.
+- Income management.
+- Expense management.
+- Transaction history.
+- Financial calculations.
+
+PHASE 3:
+- Monthly budgets.
+- Daily expense tracking.
+- Savings goals.
+- Financial charts.
+
+PHASE 4:
+- Interactive calendar.
+- Family needs.
+- Planned purchases.
+- Reminder management.
+- Bills and recurring payments.
+
+PHASE 5:
+- Monthly reports.
+- Annual reports.
+- Financial insights.
+- Export and backup.
+
+PHASE 6:
+- Mobile optimization.
+- PWA.
+- Android packaging preparation.
+- Notification integration.
+
+PHASE 7:
+- Testing.
+- Bug fixing.
+- Security checks.
+- Final optimization.
+
+Complete each phase without breaking previously implemented functionality.
+
+Do not replace working features with static placeholders.
+
+If the response or coding session reaches its limit, preserve existing code and continue from the unfinished phase rather than rebuilding the application from scratch.
+
+Create a clear project structure and reusable components.
+
+Provide a README with setup instructions.
+
+---
+
+# 29. FINAL ACCEPTANCE TESTING
+
+Before declaring the application complete, verify the following:
+
+- User can register and log in.
+- Family members can be added.
+- Income can be saved.
+- Expenses can be saved.
+- Dashboard updates automatically.
+- INR formatting is correct.
+- Calendar shows actual expenses.
+- Clicking a date opens its transactions.
+- Expense can be added directly from calendar.
+- Family needs can be created.
+- Planned purchases do not affect actual expenses.
+- Marking a purchase as completed creates one expense.
+- Reminders appear on the correct date.
+- Notifications work according to configured platform capabilities.
+- Bills can be marked as paid.
+- Recurring bills work correctly.
+- Monthly budget calculations are correct.
+- Savings calculations are correct.
+- Monthly reports are accurate.
+- Previous-month comparison works.
+- Annual reports work.
+- PDF and CSV exports work.
+- Data synchronizes between web and Android.
+- Family data remains private.
+- Mobile layout works correctly.
+- No important button is non-functional.
+
+Create an explicitly labeled demo mode if sample data is required for testing. Never mix demo data with actual user financial records.
+
+---
+
+# 30. FINAL PRODUCT OBJECTIVE
+
+I want one complete application to manage my entire small family's financial life.
+
+Every day, I should be able to open the application and:
+
+- Record what money came into the family.
+- Record what money was spent.
+- See today's expenditure.
+- Check the remaining monthly budget.
+- See upcoming bills.
+- Add things my family needs to purchase.
+- Set reminders so we do not forget anything.
+- Open the calendar and understand all past and future activities.
+- Check how much we have saved.
+
+At the end of every month, the application must automatically show:
+
+- How much the family earned.
+- How much the family spent.
+- How much money remains.
+- How much was saved.
+- Where the maximum money was spent.
+- Which expenses increased.
+- Which expenses decreased.
+- Which family needs are still pending.
+- What bills need to be paid next month.
+- How to improve savings in the coming month.
+
+The entire application must be dynamic, database-connected, secure, responsive, user-friendly and professionally developed.
+
+**Build the complete Family Finance application now, prioritizing functionality, accuracy, security and excellent Android mobile experience.**
+
+ALL FINANCIAL AMOUNTS MUST BE IN INDIAN RUPEES (₹ INR).
